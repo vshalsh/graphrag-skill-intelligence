@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "node_labels": [
+    {
+      "label": "Professional",
+      "properties": ["id", "name", "role_title", "experience_years"]
+    },
+    {
+      "label": "Skill",
+      "properties": ["id", "name", "domain_classification"]
+    },
+    {
+      "label": "Project",
+      "properties": ["id", "name", "contract_type", "status"]
+    }
+  ],
+  "relationship_types": [
+    {
+      "type": "HAS_SKILL",
+      "source": "Professional",
+      "target": "Skill",
+      "properties": ["proficiency_level", "years_applied"]
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "Professional",
+      "target": "Project",
+      "properties": ["allocated_percentage", "role_on_project"]
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "source": "Project",
+      "target": "Skill",
+      "properties": ["priority_weight"]
+    }
+  ]
+}

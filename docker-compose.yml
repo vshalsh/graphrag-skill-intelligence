@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:5.26.0-community
+    container_name: skill_graph_neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      # NOTE: Change CHANGE_ME_BEFORE_USE before any real deployment.
+      - NEO4J_AUTH=neo4j/CHANGE_ME_BEFORE_USE
+    volumes:
+      - neo4j_data:/data
+
+  weaviate:
+    image: semitechnologies/weaviate:1.25.0
+    container_name: skill_vector_weaviate
+    ports:
+      - "8080:8080"
+    environment:
+      - QUERY_DEFAULTS_LIMIT=25
+      - AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=true
+      - PERSISTENCE_DATA_PATH=/var/lib/weaviate
+      # Use the local Ollama backend instead of OpenAI for vectorization.
+      - DEFAULT_VECTORIZER_MODULE=text2vec-ollama
+      - ENABLE_MODULES=text2vec-ollama,generative-ollama
+      # Point Weaviate at the Ollama instance running on the host.
+      - OLLAMA_API_ENDPOINT=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - weaviate_data:/var/lib/weaviate
+
+volumes:
+  neo4j_data:
+  weaviate_data:

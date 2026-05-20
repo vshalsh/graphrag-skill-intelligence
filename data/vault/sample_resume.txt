@@ -1,0 +1,23 @@
+Name: Vishal Sharma
+Role: Principal AI Engineer
+Experience: 12 years
+
+EXPERIENCE
+Led the Edge AI Delivery Migration program for a fixed-bid enterprise client,
+overseeing model quantization and on-device deployment across 4 product lines.
+
+SKILLS
+Python, PySpark, Apache Spark, Quantization, ONNX, Neo4j, Weaviate,
+Distributed Systems, Kubernetes, Model Compression.
+
+PROJECTS
+Edge AI Delivery Migration (Fixed-Bid, Status: Delivered)
+  - Role: Engineering Lead
+  - Required skills: Quantization, ONNX, Model Compression.
+
+Talent Graph Platform (Time-and-Materials, Status: In Progress)
+  - Role: Architect
+  - Required skills: Neo4j, Weaviate, Python.
+
+EDUCATION
+M.S. in Computer Science.
