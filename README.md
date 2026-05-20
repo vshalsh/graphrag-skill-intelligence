@@ -5,6 +5,8 @@ GraphRAG-Skill-Intelligence is an enterprise-grade reference architecture design
 
 ---
 
+> **📖 Going deeper:** see [WHY.md](./WHY.md) for an in-depth walkthrough of the chunking, extraction, and retrieval design decisions — what we do, what we rejected, and the tradeoffs.
+
 ## Key Features
 * **Hierarchical Document Parsing:** Smart chunking strategies that preserve structural dependencies in resumes and corporate statements.
 * **Entity-Relation Extraction:** Automated pipeline utilizing LLMs to isolate Entities (Professionals, Skills, Tools, Projects) and map distinct relationships (`HAS_SKILL`, `WORKED_ON`, `REQUIRES_SKILL`).
